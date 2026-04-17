@@ -1,0 +1,133 @@
+{
+  "name": "ai-provenance-annotator-vscode",
+  "displayName": "AI Provenance Annotator",
+  "description": "VS Code commands for stamping AI-generated Java code, marking human edits, and generating provenance audit reports.",
+  "version": "0.1.0",
+  "publisher": "uzumaki232323",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:aiProvenance.stampCurrentFile",
+    "onCommand:aiProvenance.markHumanModified",
+    "onCommand:aiProvenance.generateAuditReport",
+    "onCommand:aiProvenance.installPreCommitHook"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiProvenance.stampCurrentFile",
+        "title": "AI Provenance: Stamp Current Java File"
+      },
+      {
+        "command": "aiProvenance.markHumanModified",
+        "title": "AI Provenance: Mark Current File Human Modified"
+      },
+      {
+        "command": "aiProvenance.generateAuditReport",
+        "title": "AI Provenance: Generate Audit Report"
+      },
+      {
+        "command": "aiProvenance.installPreCommitHook",
+        "title": "AI Provenance: Install Git Pre-Commit Hook"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "aiProvenance.stampCurrentFile",
+          "when": "editorLangId == java",
+          "group": "navigation@100"
+        },
+        {
+          "command": "aiProvenance.markHumanModified",
+          "when": "editorLangId == java",
+          "group": "navigation@101"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "aiProvenance.stampCurrentFile",
+          "when": "resourceExtname == .java",
+          "group": "navigation@100"
+        },
+        {
+          "command": "aiProvenance.markHumanModified",
+          "when": "resourceExtname == .java",
+          "group": "navigation@101"
+        },
+        {
+          "command": "aiProvenance.generateAuditReport",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@102"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "aiProvenance.generateAuditReport",
+          "when": "scmProvider == git",
+          "group": "navigation@100"
+        },
+        {
+          "command": "aiProvenance.installPreCommitHook",
+          "when": "scmProvider == git",
+          "group": "navigation@101"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "aiProvenance.stampCurrentFile"
+        },
+        {
+          "command": "aiProvenance.markHumanModified"
+        },
+        {
+          "command": "aiProvenance.generateAuditReport"
+        },
+        {
+          "command": "aiProvenance.installPreCommitHook"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Provenance Annotator",
+      "properties": {
+        "aiProvenance.jarPath": {
+          "type": "string",
+          "default": "${workspaceFolder}/target/provenance.jar",
+          "description": "Path to the ai-provenance-annotator CLI jar."
+        },
+        "aiProvenance.sourceDirectory": {
+          "type": "string",
+          "default": "${workspaceFolder}/src",
+          "description": "Source directory to scan when generating audit reports."
+        },
+        "aiProvenance.defaultModel": {
+          "type": "string",
+          "default": "Cursor",
+          "description": "Default model name used when stamping AI-generated code."
+        },
+        "aiProvenance.defaultEditorName": {
+          "type": "string",
+          "default": "Developer",
+          "description": "Default editor name used for human modification stamps."
+        },
+        "aiProvenance.autoOpenAuditReport": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open AI-AUDIT-REPORT.md automatically after report generation."
+        },
+        "aiProvenance.stageAuditReportOnCommit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stage AI-AUDIT-REPORT.md from the pre-commit hook after it is generated."
+        }
+      }
+    }
+  }
+}

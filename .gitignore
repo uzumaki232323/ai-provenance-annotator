@@ -1,0 +1,16 @@
+# Maven / Java
+target/
+bin/
+*.class
+
+# IDE
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+
+# OS / logs
+*.log
+Thumbs.db
+Desktop.ini

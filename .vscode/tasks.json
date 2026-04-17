@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build provenance jar",
+      "type": "shell",
+      "command": "mvn",
+      "args": [
+        "-DskipTests",
+        "package"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Generate provenance audit report",
+      "type": "shell",
+      "command": "java",
+      "args": [
+        "-jar",
+        "${workspaceFolder}/target/provenance.jar",
+        "--audit",
+        "--source",
+        "${workspaceFolder}/src"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
